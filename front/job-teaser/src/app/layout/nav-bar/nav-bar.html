@@ -1,0 +1,141 @@
+<!-- navbar goes here -->
+<nav #navbar class="nav">
+  <div class="nav__container">
+    <div class="nav__content">
+
+      <div class="nav__brand">
+        <!-- logo -->
+        <div>
+          <a
+            routerLink="/accueil"
+            (click)="closeMobileMenu()"
+            class="nav__logo"
+          >
+            <svg class="nav__logo-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            <span routerLink="/accueil" class="nav__logo-text">Joblife</span>
+          </a>
+        </div>
+
+        <!-- primary nav -->
+        <div class="nav__links">
+          <a routerLink="/jobs" (click)="closeMobileMenu()" class="nav__link">Find jobs</a>
+          <a routerLink="/companies" (click)="closeMobileMenu()" class="nav__link">Browse Companies</a>
+          <a routerLink="/categories" (click)="closeMobileMenu()" class="nav__link">Browse Categories</a>
+          @if (isCandidate()) {
+            <a routerLink="/candidate/candidatures" (click)="closeMobileMenu()" class="nav__link">Mes candidatures</a>
+          }
+          @if (isRecruiter()) {
+            <a routerLink="/recruiter/jobs/new" (click)="closeMobileMenu()" class="nav__link">Add job</a>
+            <a routerLink="/recruiter/candidatures" (click)="closeMobileMenu()" class="nav__link">Candidature</a>
+          }
+          @if (isCandidate() || isRecruiter()) {
+            <a routerLink="/messages" (click)="closeMobileMenu()" class="nav__link">Messages</a>
+          }
+          @if (isAdmin()) {
+            <a routerLink="/admin" (click)="closeMobileMenu()" class="nav__link">Admin panel</a>
+          }
+        </div>
+      </div>
+
+      <!-- secondary nav -->
+      <div class="nav__actions">
+        @if (!isLoggedIn) {
+          <app-button variant="secondary" (click)="navigateToLogin()">Login</app-button>
+          <app-button bgColor="4640DE" (click)="navigateToRegister()">Signup</app-button>
+        } @else {
+          <button class="nav__profile" (click)="navigateToProfile()">
+            <svg class="nav__profile-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span>My Profile</span>
+          </button>
+          <app-button variant="secondary" (click)="logout()">Logout</app-button>
+        }
+      </div>
+
+      <!-- mobile button goes here -->
+      <div class="nav__toggle-container">
+        <button (click)="toggleMobileMenu()" class="nav__toggle">
+          <span class="sr-only">Toggle navigation</span>
+          <svg class="nav__toggle-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div [class.hidden]="!isMobileMenuOpen" class="nav__mobile">
+    <a
+      routerLink="/jobs"
+      (click)="closeMobileMenu()"
+      class="nav__mobile-link"
+    >
+      Find jobs
+    </a>
+    <a routerLink="/companies" (click)="closeMobileMenu()" class="nav__mobile-link">Browse Companies</a>
+    @if (isCandidate()) {
+      <a
+        routerLink="/candidate/candidatures"
+        (click)="navigateToCandidateCandidatures()"
+        class="nav__mobile-link"
+      >
+        Mes candidatures
+      </a>
+    }
+    <a routerLink="/categories" (click)="closeMobileMenu()" class="nav__mobile-link">Browse Categories</a>
+    @if (isRecruiter()) {
+      <a
+        routerLink="/recruiter/jobs/new"
+        (click)="navigateToAddJob()"
+        class="nav__mobile-link"
+      >
+        Add job
+      </a>
+
+      <a
+        routerLink="/recruiter/candidatures"
+        (click)="navigateToCandidatures()"
+        class="nav__mobile-link"
+      >
+        Candidature
+      </a>
+    }
+    @if (isCandidate() || isRecruiter()) {
+      <a
+        routerLink="/messages"
+        (click)="navigateToMessages()"
+        class="nav__mobile-link"
+      >
+        Messages
+      </a>
+    }
+    @if (isAdmin()) {
+      <a
+        routerLink="/admin"
+        (click)="navigateToAdminPanel()"
+        class="nav__mobile-link"
+      >
+        Admin panel
+      </a>
+    }
+    <div class="nav__mobile-actions">
+      @if (!isLoggedIn) {
+        <app-button variant="secondary" [fullWidth]="true" (click)="navigateToLogin()">Login</app-button>
+        <app-button bgColor="4640DE" [fullWidth]="true" (click)="navigateToRegister()">Signup</app-button>
+      } @else {
+        <button class="nav__mobile-profile">
+          <svg class="nav__profile-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>My Profile</span>
+        </button>
+        <app-button variant="secondary" [fullWidth]="true" (click)="logout()">Logout</app-button>
+      }
+    </div>
+  </div>
+</nav>

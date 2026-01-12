@@ -1,0 +1,82 @@
+.candidatures-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #0f1a2a;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: #6b7a99;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 45px rgba(21, 38, 81, 0.1);
+  overflow: hidden;
+}
+
+.candidatures-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.candidatures-table th,
+.candidatures-table td {
+  text-align: left;
+  padding: 16px 24px;
+}
+
+.candidatures-table thead {
+  color: #6b7a99;
+  font-weight: 600;
+}
+
+.candidatures-table tbody tr + tr {
+  border-top: 1px solid #eef2fb;
+}
+
+.candidatures-table tbody tr:hover {
+  background: #f7f9ff;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  padding: 6px 16px;
+  border-radius: 24px;
+  background: rgba(13, 44, 253, 0.12);
+  color: #0d2cfd;
+  font-weight: 600;
+}
+
+.empty {
+  padding: 36px;
+  text-align: center;
+  color: #6b7a99;
+}
+
+.state {
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.state--info {
+  background: #eef2ff;
+  color: #0d2cfd;
+}
+
+.state--error {
+  background: #ffeef0;
+  color: #d93025;
+}

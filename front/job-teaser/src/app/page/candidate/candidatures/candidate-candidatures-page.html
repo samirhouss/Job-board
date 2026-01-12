@@ -1,0 +1,152 @@
+<section class="candidate-candidatures">
+  <header class="page-header" [class.header--board]="showBoard()">
+    <div>
+      <p class="eyebrow">Candidat</p>
+      <h1>Mes candidatures</h1>
+      <p class="subtitle">
+        Suivez l'avancement de vos candidatures et consultez les retours des recruteurs.
+      </p>
+    </div>
+    <div class="header-actions">
+      <app-button variant="secondary" (click)="fetchCandidatures()" [disabled]="loading()">
+        Rafraîchir
+      </app-button>
+      <app-button bgColor="4640DE" (click)="toggleBoard()">
+        {{ showBoard() ? 'Vue liste' : 'JobBoard' }}
+      </app-button>
+    </div>
+  </header>
+
+  <div *ngIf="loading()" class="state state--info">
+    Chargement de vos candidatures…
+  </div>
+
+  <div *ngIf="!loading() && error()" class="state state--error">
+    {{ error() }}
+  </div>
+
+  <ng-container *ngIf="!loading() && !error()">
+    <ng-container *ngIf="candidatures().length; else emptyState">
+      <section *ngIf="showBoard(); else listView" class="job-board">
+        <div class="job-board__columns">
+          <div
+            class="job-board__column"
+            *ngFor="let column of boardView()"
+            [class.job-board__column--active]="dragOverColumn() === column.key"
+          >
+            <header class="job-board__column-header">
+              <div>
+                <h2>{{ column.label }}</h2>
+                <p>{{ column.hint }}</p>
+              </div>
+              <span class="job-board__count">{{ column.items.length }}</span>
+            </header>
+            <div
+              class="job-board__column-content"
+              (dragenter)="onDragEnter($event, column.key)"
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave($event, column.key)"
+              (drop)="onDrop($event, column.key)"
+            >
+              <p *ngIf="!column.items.length" class="job-board__empty">Glissez vos candidatures ici</p>
+              <article
+                class="job-board__card"
+                *ngFor="let candidature of column.items; trackBy: trackByCandidatureId"
+                draggable="true"
+                (dragstart)="onDragStart($event, candidature.id)"
+                (dragend)="onDragEnd()"
+                (dragover)="onDragOver($event)"
+                (drop)="onDrop($event, column.key)"
+                [class.job-board__card--dragging]="draggingId() === candidature.id"
+              >
+                <header>
+                  <h3>{{ candidature.job?.title ?? 'Offre indisponible' }}</h3>
+                  <p>{{ candidature.job?.company?.name ?? 'Entreprise inconnue' }}</p>
+                </header>
+                <p class="job-board__meta">
+                  {{ candidature.job?.location ?? 'Localisation non précisée' }}
+                </p>
+                <div class="job-board__tags">
+                  <span class="job-board__tag" *ngIf="candidature.status === 'INTERESSE'">Retenue</span>
+                  <span class="job-board__tag job-board__tag--muted" *ngIf="candidature.status === 'NON_INTERESSE'">Refus</span>
+                </div>
+                <footer class="job-board__card-actions">
+                  <button type="button" (click)="openDocument(candidature.cv_url)" [disabled]="!candidature.cv_url">
+                    CV
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openDocument(candidature.cover_letter_url)"
+                    [disabled]="!candidature.cover_letter_url"
+                  >
+                    Lettre
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openMessages(candidature.id)"
+                    [disabled]="candidature.status !== 'INTERESSE'"
+                  >
+                    Messages
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <ng-template #listView>
+        <div class="candidature-grid">
+          <article class="candidature-card" *ngFor="let candidature of candidatures()">
+            <div class="card-header">
+              <div>
+                <h2>{{ candidature.job?.title ?? 'Offre indisponible' }}</h2>
+                <p class="card-meta">
+                  {{ candidature.job?.company?.name ?? 'Entreprise inconnue' }}
+                  <span class="dot">•</span>
+                  {{ candidature.job?.location ?? 'Localisation non précisée' }}
+                </p>
+              </div>
+              <span [ngClass]="getStatusClass(candidature.status)">
+                {{ getStatusLabel(candidature.status) }}
+              </span>
+            </div>
+
+            <p class="card-date">
+              Candidature envoyée le {{ formatDate(candidature.created_at ?? null) }}
+            </p>
+
+            <div class="card-actions">
+              <app-button
+                variant="secondary"
+                [disabled]="!candidature.cv_url"
+                (click)="openDocument(candidature.cv_url)"
+              >
+                Voir mon CV
+              </app-button>
+              <app-button
+                variant="secondary"
+                [disabled]="!candidature.cover_letter_url"
+                (click)="openDocument(candidature.cover_letter_url)"
+              >
+                Voir ma lettre
+              </app-button>
+              <app-button
+                bgColor="4640DE"
+                *ngIf="candidature.status === 'INTERESSE'"
+                (click)="openMessages(candidature.id)"
+              >
+                Message
+              </app-button>
+            </div>
+          </article>
+        </div>
+      </ng-template>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="state state--empty">
+      Vous n'avez pas encore postulé à une offre. Parcourez les opportunités et lancez-vous !
+    </div>
+  </ng-template>
+</section>

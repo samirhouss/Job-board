@@ -1,0 +1,20 @@
+<!-- <p>[DBG] companies Page works</p> -->
+<section class="companies-page">
+  <div class="companies-page__header">
+    <p class="eyebrow">Companies</p>
+    <h1>Companies</h1>
+    <p class="subtitle">
+      Browse companies to find the job that suits you.
+    </p>
+  </div>
+
+  <div class="companies-page__grid">
+    @for (item of companies; track item.name) {
+      <app-company-card
+        [name]="item.name"
+        [jobCount]="item.jobCount"
+        (click)="redirectFilteredCompany(item)"
+      ></app-company-card>
+    }
+  </div>
+</section>

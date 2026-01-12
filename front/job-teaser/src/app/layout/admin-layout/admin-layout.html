@@ -1,0 +1,35 @@
+<div class="admin-panel">
+  <aside class="sidebar">
+    <div class="sidebar__brand">Admin</div>
+    <nav class="sidebar__nav">
+      <a routerLink="users" routerLinkActive="active" class="nav-link">Users</a>
+      <a routerLink="jobs" routerLinkActive="active" class="nav-link">Jobs</a>
+      <a routerLink="companies" routerLinkActive="active" class="nav-link">Company</a>
+      <a routerLink="categories" routerLinkActive="active" class="nav-link">Category</a>
+      <a routerLink="candidatures" routerLinkActive="active" class="nav-link">Candidatures</a>
+    </nav>
+  </aside>
+
+  <div class="panel-content">
+    <header class="panel-header">
+      <div class="panel-header__logo">JobLife</div>
+      <div class="panel-header__actions">
+        <a routerLink="/" class="header-link">Find Jobs</a>
+        <a routerLink="/" class="header-link">Browse Companies</a>
+      </div>
+      <div class="panel-header__auth">
+        @if (isLoggedIn) {
+          <button type="button" class="button-outline" (click)="leaveAdmin()">Exit admin</button>
+          <button type="button" class="button-secondary" (click)="logout()">Logout</button>
+        } @else {
+          <a routerLink="/login" class="header-link">Login</a>
+          <a routerLink="/register" class="button-secondary">Sign Up</a>
+        }
+      </div>
+    </header>
+
+    <main class="panel-main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

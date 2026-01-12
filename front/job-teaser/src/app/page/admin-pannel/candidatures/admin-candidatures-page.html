@@ -1,0 +1,42 @@
+<section class="candidatures-page">
+  <div class="page-header">
+    <div>
+      <h1>Candidatures</h1>
+      <p class="subtitle">
+        Follow candidate progress, review applications and keep communication flowing.
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="state state--info">Loading candidatures...</div>
+  <div *ngIf="!loading && error" class="state state--error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error" class="card">
+    <table class="candidatures-table" *ngIf="candidatures().length; else emptyState">
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th>Email</th>
+          <th>Job</th>
+          <th>Company</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let candidature of candidatures(); trackBy: trackByCandidatureId">
+          <td>{{ candidature.user?.firstname }} {{ candidature.user?.lastname }}</td>
+          <td>{{ candidature.user?.email }}</td>
+          <td>{{ candidature.job?.title }}</td>
+          <td>{{ candidature.job?.company?.name ?? '—' }}</td>
+          <td>
+            <span class="status-chip">{{ candidature.status ?? 'Pending' }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #emptyState>
+      <div class="empty">No candidatures yet.</div>
+    </ng-template>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+<!-- <p>[DBG] category Page works</p> -->
+<section class="categories-page">
+  <div class="categories-page__header">
+    <p class="eyebrow">Category</p>
+    <h1>Category</h1>
+    <p class="subtitle">
+      Browse categories to find the job that suits you.
+    </p>
+  </div>
+
+  <div class="categories-page__grid">
+    @for (item of categories; track item.name) {
+      <app-category-card
+        [name]="item.name"
+        [jobCount]="item.jobCount"
+        (click)="redirectFilteredCategories(item)"
+      ></app-category-card>
+    }
+  </div>
+</section>

@@ -1,0 +1,32 @@
+<article class="job-card" (click)="openDetails()">
+  <div class="job-card__body">
+    <div class="job-card__avatar">
+      {{ companyInitial }}
+    </div>
+
+    <div class="job-card__content">
+      <h3 class="job-card__title">{{ job.title }}</h3>
+      <p class="job-card__meta">
+        {{ job.company?.name ?? 'Unknown company' }}
+        <span class="separator">•</span>
+        {{ job.location ?? 'Location to be defined' }}
+      </p>
+
+      <div class="job-card__tags">
+        <span class="tag tag--primary">{{ primaryTag }}</span>
+        <span class="tag tag--accent" *ngIf="secondaryTag as tag">{{ tag }}</span>
+        <span class="tag tag--outline">{{ tertiaryTag }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="job-card__action">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M13.5 5.5l6 6-6 6M4.5 11.5h14"
+      />
+    </svg>
+  </div>
+</article>

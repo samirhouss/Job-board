@@ -1,0 +1,121 @@
+<section class="jobs-page">
+  <header class="jobs-header">
+    <div>
+      <p class="eyebrow">Opportunities</p>
+      <h1>Jobs</h1>
+      <p class="subtitle">
+        Browse the latest openings from our partners and find your next role.
+      </p>
+    </div>
+  </header>
+
+  <section class="jobs-filters" *ngIf="!loading() && !error() && jobs().length">
+    <div class="filters-row">
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 21l-4.35-4.35m0 0A6.5 6.5 0 1010.3 4.8a6.5 6.5 0 006.35 11.85z"
+          />
+        </svg>
+        <input
+          type="search"
+          [value]="searchTerm()"
+          (input)="updateSearch($any($event.target).value)"
+          placeholder="Search job title, company or city"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label>
+          City
+          <select [ngModel]="selectedCity()" (ngModelChange)="updateCity($event)">
+            <option value="all">All cities</option>
+            <option *ngFor="let city of availableCities()" [value]="city">
+              {{ city }}
+            </option>
+          </select>
+        </label>
+
+        <label>
+          Category
+          <select [ngModel]="selectedCategory()" (ngModelChange)="updateCategory($event)">
+            <option value="all">All categories</option>
+            <option *ngFor="let category of availableCategories()" [value]="category">
+              {{ category }}
+            </option>
+          </select>
+        </label>
+
+        <label>
+          Company
+          <select [ngModel]="selectedCompany()" (ngModelChange)="updateCompany($event)">
+            <option value="all">All companies</option>
+            <option *ngFor="let company of availableCompanies()" [value]="company">
+              {{ company }}
+            </option>
+          </select>
+        </label>
+
+        <label>
+          Remote
+          <select [ngModel]="selectedRemote()" (ngModelChange)="updateRemote($event)">
+            <option *ngFor="let option of remoteOptions" [value]="option.value">
+              {{ option.label }}
+            </option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <app-button variant="secondary" (click)="clearFilters()" [disabled]="!hasActiveFilters()">
+          Clear filters
+        </app-button>
+      </div>
+    </div>
+
+    <p class="filters-count">
+      Showing {{ filteredJobs().length }} {{ filteredJobs().length === 1 ? 'job' : 'jobs' }}
+    </p>
+  </section>
+
+  <div *ngIf="loading()" class="state state--info">
+    Loading jobs…
+  </div>
+
+  <div *ngIf="!loading() && error()" class="state state--error">
+    {{ error() }}
+  </div>
+
+  <ng-container *ngIf="!loading() && !error()">
+    <ng-container *ngIf="jobs().length; else emptyState">
+      <ng-container *ngIf="filteredJobs().length; else noResults">
+        <div #jobsGrid class="jobs-grid">
+          <app-job-card class="cursor-pointer"
+            *ngFor="let job of paginatedJobs(); trackBy: trackByJobId"
+            [job]="job"
+            (selectJob)="openDetails($event)"
+          />
+        </div>
+        <div class="pagination" *ngIf="totalPages() > 1">
+          <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">Prev</button>
+          <span>Page {{ currentPage() }} / {{ totalPages() }}</span>
+          <button type="button" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">Next</button>
+        </div>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #noResults>
+    <div class="state state--empty">
+      No job matches your filters yet. Try adjusting them to discover more opportunities.
+    </div>
+  </ng-template>
+
+  <ng-template #emptyState>
+    <div class="state state--empty">
+      We don't have any offers published yet. Come back soon!
+    </div>
+  </ng-template>
+</section>

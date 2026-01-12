@@ -1,0 +1,141 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.admin-panel {
+  min-height: 100vh;
+  display: flex;
+  background: #f5f6fb;
+  color: #0f1a2a;
+}
+
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, #0d2cfd 0%, #0b1fc4 100%);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: #ffffff;
+}
+
+.sidebar__brand {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-link {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background: #ffffff;
+  color: #0d2cfd;
+  box-shadow: 0 8px 20px rgba(13, 44, 253, 0.25);
+}
+
+.panel-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 40px;
+  overflow-y: auto;
+}
+
+.panel-header {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.panel-header__logo {
+  font-weight: 700;
+  font-size: 24px;
+  color: #0d2cfd;
+}
+
+.panel-header__actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.button-outline {
+  border: 1px solid #d9deed;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: #ffffff;
+  font-weight: 600;
+  color: #2b3a55;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.button-outline:hover {
+  background: #f7f9ff;
+  border-color: #c7d1eb;
+  transform: translateY(-1px);
+}
+
+.panel-header__auth {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.panel-header__auth .button-outline {
+  order: -1;
+}
+.panel-header__auth .button-outline {
+  order: -1;
+}
+
+.header-link {
+  color: #2b3a55;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.header-link:hover {
+  color: #0d2cfd;
+}
+
+.button-secondary {
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #0d2cfd;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 16px rgba(13, 44, 253, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(13, 44, 253, 0.25);
+}
+
+.panel-main {
+  flex: 1;
+}

@@ -1,0 +1,175 @@
+<section class="candidature-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Recruteur</p>
+      <h1>Candidatures</h1>
+      <p class="subtitle">
+        Visualisez les profils intéressés par vos offres et gérez rapidement leur statut.
+      </p>
+    </div>
+    <app-button variant="secondary" (click)="fetchCandidatures()" [disabled]="loading()">
+      Rafraîchir
+    </app-button>
+  </header>
+
+  <div *ngIf="loading()" class="state state--info">
+    Chargement des candidatures…
+  </div>
+
+  <div *ngIf="!loading() && error()" class="state state--error">
+    {{ error() }}
+  </div>
+
+  <ng-container *ngIf="!loading() && !error()">
+    <ng-container *ngIf="candidatures().length; else emptyState">
+      <div class="candidature-layout">
+        <aside class="candidature-list">
+          <button
+            type="button"
+            *ngFor="let candidature of candidatures(); trackBy: trackById"
+            class="candidature-list__item"
+            [class.candidature-list__item--active]="selectedId() === candidature.id"
+            (click)="selectCandidature(candidature.id)"
+          >
+            <div class="list-avatar">{{ getInitials(candidature) }}</div>
+            <div class="list-content">
+              <p class="list-name">
+                {{ candidature.user?.firstname }} {{ candidature.user?.lastname }}
+              </p>
+              <p class="list-job">{{ candidature.job?.title ?? 'Offre supprimée' }}</p>
+            </div>
+            <span [ngClass]="getStatusClass(candidature.status)">
+              {{ getStatusLabel(candidature.status) }}
+            </span>
+          </button>
+        </aside>
+
+        <ng-container *ngIf="selectedCandidature() as selected; else selectPrompt">
+          <section class="candidature-detail">
+            <div class="detail-header">
+              <div>
+                <h2>{{ selected.user?.firstname }} {{ selected.user?.lastname }}</h2>
+                <p class="detail-meta">
+                  {{ selected.user?.email }}
+                  <span class="dot">•</span>
+                  {{ selected.job?.title ?? 'Offre indisponible' }}
+                </p>
+              </div>
+              <span [ngClass]="getStatusClass(selected.status)">
+                {{ getStatusLabel(selected.status) }}
+              </span>
+            </div>
+
+            <div class="detail-actions">
+              <app-button
+                variant="secondary"
+                (click)="updateStatus('NON_INTERESSE')"
+                [disabled]="updating() || selected.status === 'NON_INTERESSE'"
+                [loading]="pendingStatus() === 'NON_INTERESSE'"
+              >
+                Non intéressé
+              </app-button>
+              <app-button
+                bgColor="10B981"
+                (click)="updateStatus('INTERESSE')"
+                [disabled]="updating() || selected.status === 'INTERESSE'"
+                [loading]="pendingStatus() === 'INTERESSE'"
+              >
+                Intéressé
+              </app-button>
+            </div>
+
+            <div class="status-feedback error" *ngIf="statusError()">
+              {{ statusError() }}
+            </div>
+            <div class="status-feedback success" *ngIf="statusSuccess()">
+              {{ statusSuccess() }}
+            </div>
+
+            <div class="detail-actions" *ngIf="selected.status === 'INTERESSE'">
+              <app-button bgColor="4640DE" (click)="openMessages(selected.id)">
+                Message
+              </app-button>
+            </div>
+
+            <div class="preview-grid">
+              <article class="preview-card">
+                <div class="preview-header">
+                  <h3>CV</h3>
+                  <button
+                    type="button"
+                    class="preview-expand"
+                    (click)="openPreview(selected.cv_url, 'CV')"
+                    [disabled]="!selected.cv_url"
+                  >
+                    Agrandir
+                  </button>
+                </div>
+                <ng-container *ngIf="getPreviewUrl(selected.cv_url) as cvUrl; else noCv">
+                  <iframe
+                    [src]="cvUrl"
+                    title="Prévisualisation du CV"
+                  ></iframe>
+                </ng-container>
+              </article>
+
+              <article class="preview-card">
+                <div class="preview-header">
+                  <h3>Lettre de motivation</h3>
+                  <button
+                    type="button"
+                    class="preview-expand"
+                    (click)="openPreview(selected.cover_letter_url, 'Lettre de motivation')"
+                    [disabled]="!selected.cover_letter_url"
+                  >
+                    Agrandir
+                  </button>
+                </div>
+                <ng-container *ngIf="getPreviewUrl(selected.cover_letter_url) as letterUrl; else noLetter">
+                  <iframe
+                    [src]="letterUrl"
+                    title="Prévisualisation de la lettre de motivation"
+                  ></iframe>
+                </ng-container>
+              </article>
+            </div>
+          </section>
+        </ng-container>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="state state--empty">
+      Vous n'avez pas encore reçu de candidatures sur vos offres.
+    </div>
+  </ng-template>
+
+  <ng-template #selectPrompt>
+    <div class="state state--empty">
+      Sélectionnez une candidature pour afficher les détails et documents.
+    </div>
+  </ng-template>
+
+  <ng-template #noCv>
+    <p class="preview-placeholder">Ce candidat n'a pas fourni de CV.</p>
+  </ng-template>
+
+  <ng-template #noLetter>
+    <p class="preview-placeholder">Ce candidat n'a pas fourni de lettre de motivation.</p>
+  </ng-template>
+
+  <div class="preview-modal" *ngIf="previewUrl() as url">
+    <div class="preview-modal__backdrop" (click)="closePreview()"></div>
+    <div class="preview-modal__content">
+      <header class="preview-modal__header">
+        <h2>{{ previewTitle() }}</h2>
+        <button type="button" class="preview-modal__close" (click)="closePreview()">✕</button>
+      </header>
+      <iframe
+        [src]="url"
+        [title]="previewTitle() ?? 'Aperçu du document'"
+      ></iframe>
+    </div>
+  </div>
+</section>

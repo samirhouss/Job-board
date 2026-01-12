@@ -1,0 +1,100 @@
+<section class="messages-page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">{{ isCandidate ? 'Candidat' : 'Recruteur' }}</p>
+      <h1>Messages</h1>
+      <p class="subtitle">
+        Discutez avec {{ isCandidate ? 'le recruteur' : 'le candidat' }} pour organiser la suite du processus.
+      </p>
+    </div>
+    <app-button variant="secondary" (click)="loadConversations()" [disabled]="loadingConversations()">
+      Rafraîchir
+    </app-button>
+  </header>
+
+  <div *ngIf="loadingConversations()" class="state state--info">
+    Chargement des conversations…
+  </div>
+
+  <div *ngIf="!loadingConversations() && conversationError()" class="state state--error">
+    {{ conversationError() }}
+  </div>
+
+  <ng-container *ngIf="!loadingConversations() && !conversationError()">
+    <ng-container *ngIf="hasConversations(); else emptyState">
+      <div class="messages-layout">
+        <aside class="conversation-list">
+          <button
+            type="button"
+            *ngFor="let conversation of conversations()"
+            class="conversation"
+            [class.conversation--active]="conversation.id === selectedCandidatureId()"
+            (click)="selectConversation(conversation.id)"
+          >
+            <div class="conversation__title-row">
+              <span class="conversation__title">{{ getConversationTitle(conversation) }}</span>
+              <span *ngIf="unreadMap().has(conversation.id)" class="conversation__badge">Nouveau</span>
+            </div>
+            <div class="conversation__subtitle">
+              {{ getConversationSubtitle(conversation) }}
+            </div>
+          </button>
+        </aside>
+
+        <section class="conversation-panel" *ngIf="selectedCandidatureId() as currentId">
+          <div *ngIf="loadingMessages()" class="state state--info inline">
+            Chargement des messages…
+          </div>
+          <div *ngIf="!loadingMessages() && messagesError()" class="state state--error inline">
+            {{ messagesError() }}
+          </div>
+
+          <ng-container *ngIf="!loadingMessages() && !messagesError()">
+            <div class="conversation-thread" #thread>
+              <div
+                *ngFor="let message of messages()"
+                class="message"
+                [class.message--own]="isOwnMessage(message)"
+              >
+                <div class="message__meta">
+                  <span class="message__author">{{ isOwnMessage(message) ? 'Vous' : getSenderName(message) }}</span>
+                  <span class="message__date">{{ message.sent_at | date:'short' }}</span>
+                </div>
+                <p class="message__content">
+                  {{ message.content }}
+                </p>
+              </div>
+            </div>
+
+            <form class="conversation-form" (submit)="sendMessage($event)">
+              <textarea
+                [formControl]="messageControl"
+                placeholder="Écrivez votre message…"
+                rows="3"
+              ></textarea>
+              <div class="form-actions">
+                <div class="form-feedback" *ngIf="sendError()">
+                  {{ sendError() }}
+                </div>
+                <app-button
+                  type="submit"
+                  bgColor="4640DE"
+                  [loading]="sending()"
+                  [disabled]="sending()"
+                >
+                  Envoyer
+                </app-button>
+              </div>
+            </form>
+          </ng-container>
+        </section>
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="state state--empty">
+      Aucune conversation disponible pour le moment. Lorsque l'une de vos candidatures sera retenue, vous pourrez échanger ici.
+    </div>
+  </ng-template>
+</section>

@@ -1,0 +1,9 @@
+<div class="h-screen flex flex-col overflow-hidden">
+  <app-nav-bar *ngIf="!isAdminRoute()" class="flex-shrink-0"></app-nav-bar>
+  <div class="flex-1 overflow-y-auto">
+    <div class="route-shell">
+      <router-outlet />
+    </div>
+    <app-footer *ngIf="!isAdminRoute() && !isAuthRoute()" class="route-footer"></app-footer>
+  </div>
+</div>

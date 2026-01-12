@@ -1,0 +1,13 @@
+<!-- <p>[DBG] company-card works!</p> -->
+<article class="company-card" tabindex="0">
+  <div class="company-card__icon" aria-hidden="true">
+    <span>{{ name?.charAt(0) || '?' }}</span>
+  </div>
+
+  <div class="company-card__content">
+    <h3 class="company-card__name">{{ name }}</h3>
+    <p class="company-card__jobs">{{ jobCount ?? 0 }} jobs available</p>
+  </div>
+
+  <span class="company-card__arrow" aria-hidden="true">→</span>
+</article>

@@ -1,0 +1,86 @@
+<section class="profile-page" *ngIf="userInfo() as user">
+  <div class="profile-page__layout">
+    <div class="profile-page__hero">
+      <app-header-profile-page-card
+        [user]="user"
+        (userUpdated)="onUserUpdate($event)"
+      ></app-header-profile-page-card>
+    </div>
+
+    <div class="profile-page__flash" *ngIf="feedbackMessage() as feedback">
+      <div class="profile-flash" [class.profile-flash--success]="feedback.type === 'success'" [class.profile-flash--error]="feedback.type === 'error'">
+        {{ feedback.text }}
+      </div>
+    </div>
+
+    <div class="profile-page__content">
+      <div class="profile-card profile-card--summary">
+        <div class="profile-card__header">
+          <h3>Mon résumé</h3>
+          <span class="profile-card__caption">Mise à jour automatique</span>
+        </div>
+
+        <ng-container *ngIf="summaryLoading(); else summaryLoaded">
+          <div class="profile-state profile-state--loading">Chargement…</div>
+        </ng-container>
+        <ng-template #summaryLoaded>
+          <ng-container *ngIf="!summaryError(); else summaryErrorTpl">
+            <div class="profile-summary">
+              <div
+                *ngFor="let card of summaryCards()"
+                class="profile-summary__item"
+                [class.profile-summary__item--primary]="card.accent === 'primary'"
+                [class.profile-summary__item--success]="card.accent === 'success'"
+                [class.profile-summary__item--warning]="card.accent === 'warning'"
+              >
+                <p class="profile-summary__title">{{ card.title }}</p>
+                <p class="profile-summary__value">{{ card.value }}</p>
+                <p class="profile-summary__detail">{{ card.detail }}</p>
+              </div>
+            </div>
+          </ng-container>
+        </ng-template>
+        <ng-template #summaryErrorTpl>
+          <div class="profile-state profile-state--error">{{ summaryError() }}</div>
+        </ng-template>
+      </div>
+
+      <div class="profile-card profile-card--links">
+        <div class="profile-card__header">
+          <h3>Actions rapides</h3>
+          <span class="profile-card__caption">Accédez rapidement aux pages clés</span>
+        </div>
+        <ul class="profile-links">
+          <li *ngFor="let link of quickLinks()">
+            <a [routerLink]="link.route">
+              <span class="profile-links__label">{{ link.label }}</span>
+              <span class="profile-links__description">{{ link.description }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="profile-card profile-card--activity">
+        <div class="profile-card__header">
+          <h3>Activité récente</h3>
+          <span class="profile-card__caption">Les dernières interactions enregistrées</span>
+        </div>
+        <ul class="profile-activity">
+          <li
+            *ngFor="let activity of recentActivity()"
+            [class]="'profile-activity__item profile-activity__item--' + activity.accent"
+          >
+            <div class="profile-activity__tag">{{ activity.tag }}</div>
+            <div>
+              <p class="profile-activity__title">{{ activity.title }}</p>
+              <p class="profile-activity__subtitle">{{ activity.subtitle }}</p>
+            </div>
+          </li>
+          <li *ngIf="!recentActivity().length" class="profile-activity__empty">
+            Aucune activité récente à afficher pour le moment.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

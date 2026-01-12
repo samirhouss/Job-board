@@ -1,0 +1,15 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.route-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.route-footer {
+  flex-shrink: 0;
+}

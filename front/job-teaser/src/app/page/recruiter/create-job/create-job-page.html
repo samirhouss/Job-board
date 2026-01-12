@@ -1,0 +1,89 @@
+<div class="create-job">
+  <div class="page-card">
+    <header class="page-header">
+      <p class="badge">Recruteur</p>
+      <h1>Add job</h1>
+      <p class="lead">
+        Décrivez votre opportunité pour attirer les meilleurs talents. Les candidats verront ces informations sur la page de
+        l’offre.
+      </p>
+    </header>
+
+    <form [formGroup]="jobForm" (ngSubmit)="submit()" class="form">
+      <label class="field">
+        <span>Job name</span>
+        <input type="text" formControlName="title" placeholder="Ex : Fullstack developer" />
+        <small *ngIf="jobForm.get('title')?.touched && jobForm.get('title')?.invalid">
+          Le titre est requis.
+        </small>
+      </label>
+
+      <label class="field">
+        <span>Location</span>
+        <input type="text" formControlName="location" placeholder="Ex : Paris" />
+      </label>
+
+      <label class="field">
+        <span>Duration (heures/semaine)</span>
+        <input type="number" formControlName="duration" min="0" placeholder="Ex : 35" />
+      </label>
+
+      <label class="field">
+        <span>Salaire (€/an)</span>
+        <input type="number" formControlName="salary" min="0" placeholder="Ex : 36000" />
+      </label>
+
+      <label class="field">
+        <span>Télétravail (jours/semaine)</span>
+        <input type="number" formControlName="remote" min="0" max="5" placeholder="Ex : 2" />
+      </label>
+
+      <label class="field checkbox-field">
+        <span>Ticket restaurant</span>
+        <div class="toggle">
+          <input type="checkbox" id="foodTicket" formControlName="foodTicket" />
+          <label for="foodTicket"></label>
+        </div>
+      </label>
+
+      <label class="field span-2">
+        <span>Category</span>
+        <select formControlName="category_id">
+          <option value="" disabled>Choisissez une catégorie</option>
+          <option *ngFor="let category of categories(); trackBy: trackCategory" [value]="category.id">
+            {{ category.name }}
+          </option>
+        </select>
+        <small *ngIf="jobForm.get('category_id')?.touched && jobForm.get('category_id')?.invalid">
+          Merci de sélectionner une catégorie.
+        </small>
+      </label>
+
+      <label class="field span-2">
+        <span>Description</span>
+        <textarea formControlName="description" rows="6" placeholder="Décrivez la mission, les responsabilités et les avantages."></textarea>
+      </label>
+
+      <div *ngIf="categoriesLoading()" class="alert info span-2">
+        Chargement des catégories…
+      </div>
+      <div *ngIf="errorMessage()" class="alert error span-2">
+        {{ errorMessage() }}
+      </div>
+      <div *ngIf="successMessage()" class="alert success span-2">
+        {{ successMessage() }}
+      </div>
+
+      <div class="actions span-2">
+        <app-button
+          type="submit"
+          bgColor="4640DE"
+          [loading]="submitting()"
+          [disabled]="submitting() || categoriesLoading()"
+        >
+          Soumettre l'offre
+        </app-button>
+      </div>
+    </form>
+  </div>
+</div>

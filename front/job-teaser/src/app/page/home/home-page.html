@@ -1,0 +1,170 @@
+<section class="home">
+  <div class="home__background" aria-hidden="true"></div>
+  <div class="home__container">
+    <header class="home__hero">
+      <div class="home__hero-content">
+        <p class="home__pill">Joblige Careers</p>
+        <h1 class="home__title">Imaginez votre prochaine étape professionnelle.</h1>
+        <p class="home__subtitle">
+          Un catalogue d'offres sélectionnées, des recruteurs disponibles et une expérience pensée pour aller à l'essentiel.
+          Minimaliste, rapide, efficace.
+        </p>
+        <div class="home__cta">
+          <app-button bgColor="0D2CFD" (click)="navigateToJobs(true)">Voir toutes les offres</app-button>
+        </div>
+        <dl class="home__metrics">
+          <div>
+            <dt>{{ totalJobs() }}+</dt>
+            <dd>offres actives</dd>
+          </div>
+          <div>
+            <dt>{{ partnerCompanies() }}</dt>
+            <dd>entreprises partenaires</dd>
+          </div>
+          <div>
+            <dt>{{ remoteReadyJobs() }}</dt>
+            <dd>postes hybrides & remote</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="home__hero-visual">
+        <div class="home__screen">
+          <header>
+            <p>Focus du mois</p>
+            <button type="button" (click)="navigateToJobs(true)">Explorer</button>
+          </header>
+          <ul>
+            <li *ngFor="let category of highlightedCategories()">
+              <span>{{ category.name }}</span>
+              <span>{{ category.jobCount ?? 0 }} offres</span>
+            </li>
+          </ul>
+          <footer>
+            <p>Optimisez votre recherche avec nos filtres multi-critères.</p>
+          </footer>
+        </div>
+      </div> 
+    </header> 
+
+    <section class="home__search-block">
+      <form class="home__search" (submit)="onSearchSubmit($event)">
+        <div class="home__input home__input--wide">
+          <label for="home-search-keyword">Je recherche</label>
+          <div class="home__input-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M10.5 3a7.5 7.5 0 015.858 12.088l4.027 4.027a1 1 0 01-1.414 1.414l-4.027-4.027A7.5 7.5 0 1110.5 3zm0 2a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"
+              />
+            </svg>
+            <input
+              id="home-search-keyword"
+              type="text"
+              [value]="keyword()"
+              (input)="updateKeyword($any($event.target).value)"
+              placeholder="Intitulé de poste, compétence, entreprise…"
+            />
+          </div>
+        </div>
+
+        <div class="home__input">
+          <label for="home-search-location">Ville</label>
+          <div class="home__input-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2a7 7 0 017 7c0 4.418-7 13-7 13S5 13.418 5 9a7 7 0 017-7zm0 4a3 3 0 100 6 3 3 0 000-6z"
+              />
+            </svg>
+            <select
+              id="home-search-location"
+              [value]="selectedLocation()"
+              (change)="updateLocation($any($event.target).value)"
+            >
+              <option value="all">Partout</option>
+              <option *ngFor="let city of locations()" [value]="city">
+                {{ city }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="home__input">
+          <label for="home-search-category">Catégorie</label>
+          <div class="home__input-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h10M4 18h6" />
+            </svg>
+            <select
+              id="home-search-category"
+              [value]="selectedCategory()"
+              (change)="updateCategory($any($event.target).value)"
+            >
+              <option value="all">Toutes les catégories</option>
+              <option *ngFor="let category of categories()" [value]="category.name">
+                {{ category.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="home__input">
+          <label for="home-search-remote">Mode</label>
+          <div class="home__input-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7l9-4 9 4-9 4-9-4zm9 6l9-4M12 13l-9-4m9 14V13" />
+            </svg>
+            <select
+              id="home-search-remote"
+              [value]="selectedRemote()"
+              (change)="updateRemote($any($event.target).value)"
+            >
+              <option *ngFor="let option of remoteOptions" [value]="option.value">
+                {{ option.label }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <app-button type="submit" bgColor="0D2CFD" class="home__search-submit">
+          Rechercher
+        </app-button>
+      </form>
+      <button type="button" class="home__reset" (click)="resetFilters()">
+        Réinitialiser les filtres
+      </button>
+    </section>
+
+    <section class="home__categories" *ngIf="highlightedCategories().length">
+      <header>
+        <h2>Catégories à la une</h2>
+        <p>Les domaines les plus sollicités cette semaine.</p>
+      </header>
+      <div class="home__categories-grid">
+        <button
+          type="button"
+          class="home__category"
+          *ngFor="let category of highlightedCategories()"
+          (click)="applyQuickCategory(category)"
+        >
+          <span>{{ category.name }}</span>
+          <span>{{ category.jobCount ?? 0 }} offres</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="home__benefits">
+      <article>
+        <h3>Processus clair</h3>
+        <p>Suivi des candidatures en un coup d'œil, échanges directs avec les recruteurs, notifications pensées pour vous.</p>
+      </article>
+      <article>
+        <h3>Expérience premium</h3>
+        <p>Interface épurée, navigation fluide et temps de réponse optimisé pour vous concentrer sur l’essentiel.</p>
+      </article>
+      <article>
+        <h3>Accompagnement</h3>
+        <p>Recommandations personnalisées, veille sur les tendances métiers et conseils pour vos entretiens.</p>
+      </article>
+    </section>
+  </div>
+</section>

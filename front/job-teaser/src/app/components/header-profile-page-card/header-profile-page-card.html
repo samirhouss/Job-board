@@ -1,0 +1,66 @@
+<div class="profile-overview">
+  <div class="profile-overview__hero">
+    <div class="profile-overview__avatar" (click)="triggerFileInput()" [class.clickable]="!isDisabled">
+      <img *ngIf="getCurrentProfilePicture()" [src]="getCurrentProfilePicture()" alt="Photo de profil">
+      <span *ngIf="!getCurrentProfilePicture()">{{ getInitials(user.firstname, user.lastname) }}</span>
+      <input
+        type="file"
+        #fileInput
+        (change)="onFileSelected($event)"
+        accept="image/*"
+        hidden
+      >
+    </div>
+    <div class="profile-overview__identity">
+      <p class="profile-overview__role">{{ getRoleLabel(user.role) }}</p>
+      <h2 class="profile-overview__name">{{ user.firstname }} {{ user.lastname }}</h2>
+      <p class="profile-overview__email">{{ user.email }}</p>
+      <p class="profile-overview__hint" *ngIf="isDisabled">Cliquez sur « Modifier » pour mettre à jour vos informations.</p>
+      <p class="profile-overview__hint" *ngIf="!isDisabled">Après vos changements, cliquez sur « Enregistrer ».</p>
+    </div>
+  </div>
+
+  <div class="profile-overview__body">
+    <div class="profile-overview__inputs">
+      <div class="input-group">
+        <label for="firstname">Prénom</label>
+        <input
+          #firstnameInput
+          type="text"
+          id="firstname"
+          [value]="user.firstname"
+          [disabled]="isDisabled"
+        >
+      </div>
+      <div class="input-group">
+        <label for="lastname">Nom</label>
+        <input
+          #lastnameInput
+          type="text"
+          id="lastname"
+          [value]="user.lastname"
+          [disabled]="isDisabled"
+        >
+      </div>
+    </div>
+
+    <div class="profile-overview__actions">
+      <button
+        *ngIf="isDisabled"
+        class="action-button"
+        type="button"
+        (click)="toggleInput()"
+      >
+        Modifier
+      </button>
+      <button
+        *ngIf="!isDisabled"
+        class="action-button action-button--primary"
+        type="button"
+        (click)="onEdit()"
+      >
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</div>

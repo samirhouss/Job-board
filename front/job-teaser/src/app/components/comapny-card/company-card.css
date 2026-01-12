@@ -1,0 +1,87 @@
+.company-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 26, 42, 0.08);
+  box-shadow: 0 12px 30px rgba(15, 26, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.company-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(13, 44, 253, 0.1);
+  color: #0d2cfd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.company-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #0f1a2a;
+}
+
+.company-card__name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.company-card__jobs {
+  margin: 0;
+  font-size: 14px;
+  color: #6b7a99;
+}
+
+.company-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(15, 26, 42, 0.12);
+  border-color: rgba(13, 44, 253, 0.3);
+  background: #eff2ff;
+}
+
+.company-card:focus-visible {
+  outline: 2px solid transparent;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(13, 44, 253, 0.24);
+  border-color: rgba(13, 44, 253, 0.4);
+  background: #dce3ff;
+}
+
+.company-card:hover .company-card__icon,
+.company-card:focus-visible .company-card__icon {
+  background: #0d2cfd;
+  color: #ffffff;
+}
+
+.company-card:hover .company-card__name,
+.company-card:hover .company-card__jobs,
+.company-card:hover .company-card__arrow,
+.company-card:focus-visible .company-card__name,
+.company-card:focus-visible .company-card__jobs,
+.company-card:focus-visible .company-card__arrow {
+  color: #0d2cfd;
+}
+
+.company-card__arrow {
+  margin-left: auto;
+  font-size: 20px;
+  color: #0f1a2a;
+  transition: transform 0.2s ease;
+}
+
+.company-card:hover .company-card__arrow,
+.company-card:focus-visible .company-card__arrow {
+  transform: translateX(4px);
+}
